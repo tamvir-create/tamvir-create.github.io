@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamvirul Islam | RMG Production Planner building AI chatbots</title>
+<meta name="description" content="7 years in RMG production planning, now learning AI chatbot development and AI automation on the way to becoming an AI engineer.">
+<meta property="og:title" content="Tamvirul Islam | RMG Production Planner building AI chatbots">
+<meta property="og:description" content="Style Matrix System: a chatbot for garments production planning, built with Python, FastAPI and Ollama.">
+<meta property="og:image" content="https://raw.githubusercontent.com/tamvir-create/style-matrix-system/main/doc/screenshoots/01-chat-style-card.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c3aed'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Tamvirul Islam</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#problems">Industry problems</a>
+      <a href="#project">Project</a>
+      <a href="#path">Learning path</a>
+      <a href="#skills">Skills</a>
+      <a href="https://github.com/tamvir-create" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/tamvirul-islam-nahid/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" style="border-top:0">
+      <div class="who">
+        <figure class="avatar">
+          <img src="profile.jpg" alt="Portrait of Tamvirul Islam" width="560" height="560">
+        </figure>
+        <div>
+          <h1>Tamvirul Islam</h1>
+          <p class="role">RMG production planner, now building AI chatbots and automation</p>
+        </div>
+      </div>
+      <p class="bio">I have worked <strong>7 years in the RMG industry as a production planner</strong>. I know the problems first hand: style details spread across Excel sheets, status updates that need endless follow-ups, and delivery risks seen too late.</p>
+      <p class="bio">Now I am learning <strong>AI chatbot development</strong> and <strong>AI automation</strong>, with the goal of becoming an <strong>AI engineer</strong> who builds tools for factories.</p>
+      <div class="actions">
+        <a class="btn primary" href="#project">See my project</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/tamvirul-islam-nahid/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/tamvir-create" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <section id="problems" aria-labelledby="problems-title">
+      <h2 id="problems-title">Problems I know from the factory floor</h2>
+      <p class="intro">Seven years of planning taught me where information gets stuck. These are the problems I want to solve with AI.</p>
+      <div class="problems">
+        <div class="problem">
+          <h3>Style details live in many places</h3>
+          <p class="fix">Buyer, quantity, output and delivery are spread across Excel sheets and chats. A chatbot can answer from one source, in one card.</p>
+        </div>
+        <div class="problem">
+          <h3>Status needs constant follow-ups</h3>
+          <p class="fix">Planners ask the same questions all day. Automation can answer routine questions instantly, so people spend time on decisions.</p>
+        </div>
+        <div class="problem">
+          <h3>Delivery risks show up late</h3>
+          <p class="fix">Balance quantity and days left should be visible at a glance. The next step is automatic alerts before a style slips.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project" id="project" aria-labelledby="project-title">
+      <h2 id="project-title">Style Matrix System</h2>
+      <p class="intro">My first answer to those problems: a chatbot for garments production planners. Type a style name and get buyer, SMV, order and balance quantity, hourly output, targets, delivery date and days left in one card.</p>
+
+      <div class="project-grid">
+        <div>
+          <button class="shot" type="button" aria-label="View the style card screenshot larger">
+            <img src="https://raw.githubusercontent.com/tamvir-create/style-matrix-system/main/doc/screenshoots/01-chat-style-card.png" alt="Style Matrix System chat showing a style card with buyer, quantities and delivery date" width="1200" height="700">
+          </button>
+          <div class="thumbs">
+            <button class="shot" type="button" aria-label="View the admin styles table larger">
+              <img src="https://raw.githubusercontent.com/tamvir-create/style-matrix-system/main/doc/screenshoots/02-admin-styles-table.png" alt="Admin panel table listing styles" loading="lazy">
+            </button>
+            <button class="shot" type="button" aria-label="View the admin dashboard larger">
+              <img src="https://raw.githubusercontent.com/tamvir-create/style-matrix-system/main/doc/screenshoots/03-admin-dashboard.png" alt="Admin dashboard with style statistics" loading="lazy">
+            </button>
+          </div>
+        </div>
+        <div>
+          <ul>
+            <li>Finds a style by exact name, partial name, or a name inside a full sentence.</li>
+            <li>A local AI model (Ollama) writes a short summary. Every figure comes from the database, and the summary is checked against it.</li>
+            <li>Admin panel with login, add, edit and delete, duplicate check, and Excel import and export.</li>
+            <li>Voice search. Runs offline on a laptop, with no cloud and no API keys.</li>
+          </ul>
+          <p class="stack">Python, FastAPI, Ollama, TinyDB, JavaScript, Tailwind CSS, OpenPyXL</p>
+          <div class="actions">
+            <a class="btn primary" href="https://youtu.be/djHoSbkaJ9c" target="_blank" rel="noopener">Watch the demo</a>
+            <a class="btn ghost" href="https://github.com/tamvir-create/style-matrix-system" target="_blank" rel="noopener">Source code</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="path" aria-labelledby="path-title">
+      <h2 id="path-title">Learning path</h2>
+      <p class="intro">I am in my learning period, and I build a real project at every step.</p>
+      <ol class="path">
+        <li class="now">
+          <div class="when">Learning now</div>
+          <h3>AI chatbot development</h3>
+          <p>Python, FastAPI and local language models with Ollama. Style Matrix System is the first result.</p>
+        </li>
+        <li>
+          <div class="when">Next</div>
+          <h3>AI automation</h3>
+          <p>Automating planning work in garments factories: reports, alerts and routine follow-ups.</p>
+        </li>
+        <li>
+          <div class="when">Goal</div>
+          <h3>AI engineer</h3>
+          <p>Building and shipping AI systems that solve real industry problems.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <dl class="skills">
+        <div>
+          <dt>Industry</dt>
+          <dd>7 years of RMG production planning, style and delivery tracking, factory workflows</dd>
+        </div>
+        <div>
+          <dt>Backend and AI</dt>
+          <dd>Python, FastAPI, Ollama (local language models), TinyDB, pytest</dd>
+        </div>
+        <div>
+          <dt>Frontend and tools</dt>
+          <dd>HTML, CSS, JavaScript, Tailwind CSS, Excel import and export with OpenPyXL, Git and GitHub</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Tamvirul Islam</span>
+    <a href="https://github.com/tamvir-create" target="_blank" rel="noopener">github.com/tamvir-create</a>
+    <a href="https://www.linkedin.com/in/tamvirul-islam-nahid/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://youtu.be/djHoSbkaJ9c" target="_blank" rel="noopener">Demo on YouTube</a>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-label="Screenshot viewer"><img alt=""></div>
+<script src="script.js"></script>
+</body>
+</html>
