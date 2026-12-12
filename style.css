@@ -129,3 +129,26 @@ footer a:hover { color: var(--text); border-color: var(--purple); }
   .top nav a { padding: 12px 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* projects accordion */
+.plist { margin-top: 28px; display: grid; gap: 22px; }
+.proj { border: 1px solid var(--line); border-radius: 24px; background: rgba(20, 27, 68, .5); overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.proj:hover, .proj.open { border-color: var(--purple); }
+.proj.open { box-shadow: 0 30px 80px -30px rgba(124, 58, 237, .6); }
+.proj-head { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.proj-title { display: flex; align-items: center; gap: 16px; padding: 22px 26px 18px; }
+.proj-num { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1; color: var(--magenta); }
+.proj-name { flex: 1; font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 3vw, 1.9rem); letter-spacing: -.02em; line-height: 1.15; }
+.proj-hint { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 500; font-size: .95rem; white-space: nowrap; }
+.chev { width: 11px; height: 11px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .3s; }
+.proj.open .chev { transform: rotate(-135deg) translateY(-3px); }
+.proj-banner { display: block; width: 100%; height: auto; border-top: 1px solid var(--line); }
+.proj-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s ease, visibility 0s .4s; }
+.proj.open .proj-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s ease, visibility 0s; }
+.proj-inner { overflow: hidden; min-height: 0; }
+.proj-body { padding: 28px 26px 32px; border-top: 1px solid var(--line); }
+@media (max-width: 820px) {
+  .proj-title { padding: 18px 18px 14px; gap: 12px; }
+  .proj-hint .hint-text { display: none; }
+  .proj-body { padding: 22px 18px 26px; }
+}

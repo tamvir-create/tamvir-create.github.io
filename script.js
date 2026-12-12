@@ -48,6 +48,17 @@
   if (viewer) viewer.addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 
+  // projects: click a project to open its details, click again to hide them
+  document.querySelectorAll(".proj-head").forEach(function (head) {
+    head.addEventListener("click", function () {
+      var card = head.closest(".proj");
+      var open = card.classList.toggle("open");
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      var label = head.querySelector(".hint-text");
+      if (label) label.textContent = open ? "Hide details" : "View details";
+    });
+  });
+
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();
