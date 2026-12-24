@@ -261,6 +261,60 @@
     });
   }
 
+  // Reveal page sections as they enter the viewport, with a soft hero entrance.
+  function initScrollReveal() {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var revealTargets = Array.prototype.slice.call(document.querySelectorAll([
+      ".projects .stag",
+      ".projects .sec-head",
+      ".projects .sub",
+      ".projects .tabs",
+      ".projects .pcard",
+      ".projects .soon-m",
+      ".problems .stag",
+      ".problems h2",
+      ".problems .sub",
+      ".problems .pitem",
+      "footer .wrap"
+    ].join(", ")));
+    var heroTargets = Array.prototype.slice.call(document.querySelectorAll([
+      ".hero-photo",
+      ".copy h1",
+      ".copy .role",
+      ".copy .bio",
+      ".copy .explore",
+      ".copy .chips",
+      ".copy .socials"
+    ].join(", ")));
+
+    revealTargets.forEach(function (element, index) {
+      element.classList.add("reveal");
+      element.style.setProperty("--reveal-delay", (index % 4) * 55 + "ms");
+    });
+    heroTargets.forEach(function (element, index) {
+      element.classList.add("reveal");
+      element.style.setProperty("--reveal-delay", index * 70 + "ms");
+    });
+    body.classList.add("motion-ready");
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("is-resetting");
+          entry.target.classList.add("is-visible");
+        } else {
+          entry.target.classList.add("is-resetting");
+          entry.target.classList.remove("is-visible");
+        }
+      });
+    }, { threshold: 0, rootMargin: "40px 0px 40px 0px" });
+    revealTargets.concat(heroTargets).forEach(function (element) { observer.observe(element); });
+  }
+
+  initScrollReveal();
+
   // Keep the copyright year current.
   var year = new Date().getFullYear();
   document.querySelectorAll(".year").forEach(function (element) { element.textContent = year; });

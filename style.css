@@ -36,7 +36,7 @@ h1, h2, h3 { margin: 0; font-family: var(--display); line-height: 1.1; letter-sp
 
 /* ---------- header ---------- */
 .topbar { position: relative; z-index: 30; }
-.bar { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.bar { display: flex; align-items: center; justify-content: flex-end; height: 76px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -.01em; }
 .brand .logo { display: none; }
 .menubtn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, .02); display: grid; place-items: center; transition: border-color .15s; }
@@ -327,7 +327,31 @@ footer small { font-size: 13.5px; color: var(--muted); }
   .tb.on { background: linear-gradient(135deg, var(--gold-l), var(--gold-d)); color: #1b1304; font-weight: 700; }
 }
 
+/* Soft entrance and scroll reveal, enabled only when JavaScript and motion preferences allow it. */
+.motion-ready .reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity .62s ease, transform .72s cubic-bezier(.22, 1, .36, 1), border-color .18s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion-ready .hero-photo.reveal {
+  transform: translate3d(0, 20px, 0) scale(.99);
+  transition: opacity .9s ease, transform 1s cubic-bezier(.22, 1, .36, 1);
+}
+.motion-ready .copy .reveal {
+  transform: translate3d(0, 16px, 0);
+  transition: opacity .8s ease, transform .92s cubic-bezier(.22, 1, .36, 1);
+}
+.motion-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.motion-ready .reveal.is-resetting { transition: none !important; }
+.motion-ready .pcard.reveal.is-visible:hover { transform: translate3d(0, -2px, 0); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+  .motion-ready .reveal,
+  .motion-ready .reveal.is-visible { opacity: 1; transform: none; }
 }
