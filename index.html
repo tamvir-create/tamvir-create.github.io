@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tamvirul Islam | Aspiring AI Automation &amp; AI Agents Specialist</title>
 <meta name="description" content="7 years as an RMG production planner, now learning AI automation and AI agents to become an AI engineer who builds tools for companies and businesses.">
+<meta name="theme-color" content="#0c0b09">
 <meta property="og:title" content="Tamvirul Islam | Aspiring AI Automation &amp; AI Agents Specialist">
 <meta property="og:description" content="Projects: Style Matrix System and GarmentFlow, built for garment production planning with Python and FastAPI.">
-<meta property="og:image" content="https://raw.githubusercontent.com/tamvir-create/style-matrix-system/main/doc/screenshoots/01-chat-style-card.png">
+<meta property="og:type" content="website">
+<meta property="og:image" content="project-1-banner.png">
+<meta property="og:image:alt" content="Style Matrix System project banner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="project-1-banner.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2b33d'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%231b1304'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,10 +21,12 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <header class="topbar">
   <div class="wrap bar">
     <a class="brand" href="#top"><span class="logo">T</span>Tamvirul Islam</a>
-    <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+    <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open navigation">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
@@ -45,17 +52,17 @@
   </nav>
 </header>
 
-<main>
+<main id="main-content">
   <section class="hero" id="top">
     <div class="wrap">
       <div class="badge"><i></i>Open to work</div>
       <div class="hero-photo">
-        <img src="portrait.jpg" alt="Portrait of Tamvirul Islam" width="1254" height="1254">
+        <img src="portrait.jpg" alt="Portrait of Tamvirul Islam" width="1000" height="1000" fetchpriority="high" decoding="async">
       </div>
       <div class="copy">
         <h1>Tamvirul Islam</h1>
         <p class="role">Aspiring AI Automation &amp; AI Agents Specialist</p>
-        <p class="bio">I have worked <strong>7 years as a production planner in the RMG industry</strong>. I know the problems first hand.</p>
+        <p class="bio">After <strong>7 years as a production planner in the RMG industry</strong>, I understand these challenges firsthand.</p>
         <div class="explore"><span class="dot"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1v10M6 11l4-4M6 11L2 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>What I am exploring now</div>
         <div class="chips">
           <div class="chip"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span>AI Agents &amp; Chatbots</span></div>
@@ -82,33 +89,34 @@
           <button class="arrow next" type="button" aria-label="Next project"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
-      <p class="sub">Tap a tab to switch project. I add new work here as I build it.</p>
+      <p class="sub">Select a project to see its summary and key features.</p>
 
       <div class="tabs" role="tablist" aria-label="Projects">
-        <button class="tab on" type="button" role="tab" aria-selected="true"><b>01</b>Style Matrix</button>
-        <button class="tab" type="button" role="tab" aria-selected="false"><b>02</b>GarmentFlow</button>
+        <button class="tab on" id="project-tab-1" type="button" role="tab" aria-controls="project-panel-1" aria-selected="true" tabindex="0"><b>01</b>Style Matrix</button>
+        <button class="tab" id="project-tab-2" type="button" role="tab" aria-controls="project-panel-2" aria-selected="false" tabindex="-1"><b>02</b>GarmentFlow</button>
       </div>
 
       <div class="track" id="projTrack">
         <!-- ===== PROJECT 1 ===== (to add a project: copy this whole <article> block and the tab button, then change the number, name, banner, text, tags and links) -->
-        <article class="pcard active">
-          <img class="pcover" src="project-1-banner.png" alt="Style Matrix System: chatbot for garments production planning" width="1600" height="480">
+        <article class="pcard active" id="project-panel-1" role="tabpanel" aria-labelledby="project-tab-1" tabindex="0">
+          <img class="pcover" src="project-1-banner.png" alt="Style Matrix System: chatbot for garment production planning" width="1600" height="480" loading="lazy" decoding="async">
           <div class="pbody">
             <div class="pnum">01</div>
             <h3>Style Matrix System</h3>
-            <p><span class="short">Chatbot for garments production planning</span><span class="long">Chatbot for garments production planning. Type a style name and get buyer, quantity, output and delivery date in one card.</span></p>
+            <p><span class="short">Chatbot for garment production planning</span><span class="long">Chatbot for garment production planning. Search by style name to see the buyer, quantity, output and delivery date in one card.</span></p>
             <div class="tags"><span>Python</span><span>FastAPI</span><span>Ollama</span><span>Offline</span></div>
             <div class="pbtns">
               <a class="pbtn gold" href="https://youtu.be/djHoSbkaJ9c" target="_blank" rel="noopener">Watch demo</a>
               <a class="pbtn ghost" href="https://github.com/tamvir-create/style-matrix-system" target="_blank" rel="noopener">Source code</a>
             </div>
+            <button class="detail-trigger" type="button" aria-controls="projectDetails" aria-expanded="false">View Style Matrix System summary <span aria-hidden="true">↓</span></button>
           </div>
         </article>
         <!-- ===== END PROJECT 1 ===== -->
 
         <!-- ===== PROJECT 2 ===== -->
-        <article class="pcard">
-          <img class="pcover" src="project-2-banner.png" alt="GarmentFlow: production planning system for garment factories" width="1600" height="480" loading="lazy">
+        <article class="pcard" id="project-panel-2" role="tabpanel" aria-labelledby="project-tab-2" tabindex="0">
+          <img class="pcover" src="project-2-banner.png" alt="GarmentFlow: production planning system for garment factories" width="1600" height="480" loading="lazy" decoding="async">
           <div class="pbody">
             <div class="pnum">02</div>
             <h3>GarmentFlow</h3>
@@ -118,6 +126,7 @@
               <a class="pbtn gold" href="https://www.youtube.com/watch?v=FqVqnhJpD1s" target="_blank" rel="noopener">Watch demo</a>
               <a class="pbtn ghost" href="https://github.com/tamvir-create/Garmentsflow" target="_blank" rel="noopener">Source code</a>
             </div>
+            <button class="detail-trigger" type="button" aria-controls="projectDetails" aria-expanded="false">View GarmentFlow summary <span aria-hidden="true">↓</span></button>
           </div>
         </article>
         <!-- ===== END PROJECT 2 ===== -->
@@ -128,6 +137,18 @@
           <small>coming soon</small>
         </div>
       </div>
+
+      <section class="project-details" id="projectDetails" aria-live="polite" aria-atomic="true" aria-hidden="true" inert hidden>
+        <div class="project-details-inner">
+          <div class="details-topline">
+            <span>Project summary</span>
+            <button class="details-close" type="button" aria-label="Close project summary">Close <span aria-hidden="true">×</span></button>
+          </div>
+          <h3 id="projectDetailsTitle"></h3>
+          <p id="projectDetailsSummary"></p>
+          <ul id="projectDetailsFeatures"></ul>
+        </div>
+      </section>
 
       <div class="pager">
         <div class="dots" aria-hidden="true"></div>
@@ -156,7 +177,7 @@
               <svg class="minus" width="13" height="13" viewBox="0 0 14 14"><path d="M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </span>
           </button>
-          <div class="panel" id="problem-1"><div class="panel-in"><p>Buyer, quantity, output and delivery are spread across Excel sheets and chats. A chatbot can answer from one source, in one card.</p></div></div>
+          <div class="panel" id="problem-1"><div class="panel-in"><p>Buyer, quantity, output and delivery details are spread across spreadsheets and chats. A chatbot can bring them together in one clear answer.</p></div></div>
         </div>
         <div class="pitem">
           <button class="phead" type="button" aria-expanded="false" aria-controls="problem-2">
@@ -167,7 +188,7 @@
               <svg class="minus" width="13" height="13" viewBox="0 0 14 14"><path d="M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </span>
           </button>
-          <div class="panel" id="problem-2"><div class="panel-in"><p>Planners ask the same questions all day. Automation can answer routine questions instantly, so people spend time on decisions.</p></div></div>
+          <div class="panel" id="problem-2" aria-hidden="true" inert><div class="panel-in"><p>Planners answer the same questions throughout the day. Automation can handle routine updates so teams have more time for decisions.</p></div></div>
         </div>
         <div class="pitem">
           <button class="phead" type="button" aria-expanded="false" aria-controls="problem-3">
@@ -178,7 +199,7 @@
               <svg class="minus" width="13" height="13" viewBox="0 0 14 14"><path d="M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </span>
           </button>
-          <div class="panel" id="problem-3"><div class="panel-in"><p>Balance quantity and days left should be visible at a glance. The next step is automatic alerts before a style slips.</p></div></div>
+          <div class="panel" id="problem-3" aria-hidden="true" inert><div class="panel-in"><p>Order balance and days remaining should be visible at a glance. Automatic alerts can help teams spot delivery risks earlier.</p></div></div>
         </div>
       </div>
     </div>
