@@ -243,23 +243,52 @@
     });
   });
 
-  // Mobile navigation: follow the section currently in view.
+  // Mobile navigation: scroll smoothly and keep the active section in order.
   var mobileTabs = Array.prototype.slice.call(document.querySelectorAll(".tb"));
-  if ("IntersectionObserver" in window && mobileTabs.length) {
-    var sectionIds = ["top", "projects", "problems", "contact"];
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        mobileTabs.forEach(function (link) {
-          link.classList.toggle("on", link.getAttribute("data-tab") === entry.target.id);
-        });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sectionIds.forEach(function (id) {
-      var section = document.getElementById(id);
-      if (section) observer.observe(section);
+  var sectionIds = ["top", "projects", "problems", "contact"];
+  var mobileScrollUpdatePending = false;
+
+  function setActiveMobileTab(id) {
+    mobileTabs.forEach(function (link) {
+      link.classList.toggle("on", link.getAttribute("data-tab") === id);
     });
   }
+
+  function updateActiveMobileTab() {
+    var marker = window.innerHeight * 0.42;
+    var activeId = sectionIds[0];
+    sectionIds.forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section && section.getBoundingClientRect().top <= marker) activeId = id;
+    });
+    var distanceToBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+    if (distanceToBottom <= 4) activeId = "contact";
+    setActiveMobileTab(activeId);
+    mobileScrollUpdatePending = false;
+  }
+
+  function queueMobileTabUpdate() {
+    if (mobileScrollUpdatePending) return;
+    mobileScrollUpdatePending = true;
+    window.requestAnimationFrame(updateActiveMobileTab);
+  }
+
+  mobileTabs.forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      var id = link.getAttribute("data-tab");
+      var section = document.getElementById(id);
+      if (!section) return;
+      event.preventDefault();
+      if (window.location.hash !== "#" + id) window.history.pushState(null, "", "#" + id);
+      setActiveMobileTab(id);
+      var behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      section.scrollIntoView({ behavior: behavior, block: "start" });
+    });
+  });
+  window.addEventListener("scroll", queueMobileTabUpdate, { passive: true });
+  window.addEventListener("resize", queueMobileTabUpdate);
+  updateActiveMobileTab();
 
   // Reveal page sections as they enter the viewport, with a soft hero entrance.
   function initScrollReveal() {
