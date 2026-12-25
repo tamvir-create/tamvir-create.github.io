@@ -79,14 +79,19 @@
   var detailsClose = document.querySelector(".details-close");
   var projectDetails = [
     {
-      title: "Style Matrix System",
-      summary: "An offline chatbot that helps garment planners find key style information quickly. Search by style name to see the buyer, order quantity, production output and delivery date together in one card.",
-      features: ["Python", "FastAPI", "Local Ollama", "Works offline"]
+      title: "AI-Powered Inventory System",
+      summary: "A pilot inventory system for a small woven pants factory. Track fabric, sewing thread, buttons and zippers; manage receipts, issues, returns, physical counts and approvals; and get low-stock monitoring with four advisory AI agents.",
+      features: ["Python", "FastAPI", "PostgreSQL", "Bootstrap", "Optional Ollama"]
     },
     {
       title: "GarmentFlow",
       summary: "A production planning system for garment factories. Plan orders on a drag-and-drop board, record daily production, track line capacity and export reports to Excel.",
       features: ["Python", "FastAPI", "PostgreSQL", "PySide6"]
+    },
+    {
+      title: "Style Matrix System",
+      summary: "An offline chatbot that helps garment planners find key style information quickly. Search by style name to see the buyer, order quantity, production output and delivery date together in one card.",
+      features: ["Python", "FastAPI", "Local Ollama", "Works offline"]
     }
   ];
   var current = 0;
